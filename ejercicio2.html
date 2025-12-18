@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #contenido-informatica {
+background-color: #f5f5f5;
+border-radius: 10px;
+padding: 20px;
+box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
+text-align: center;
+max-width: 400px;
+margin: 0 auto;
+}
+#texto-informatica {
+font-size: 18px;
+color: #333;
+margin-bottom: 20px;
+}
+#ver-mas-boton {
+background-color: #007bff;
+color: #fff;
+border: none;
+border-radius: 5px;
+padding: 10px 20px;
+font-size: 16px;
+cursor: pointer;
+transition: background-color 0.3s ease;
+}
+#ver-mas-boton:hover {
+background-color: #0056b3;
+}
+    </style>
+</head>
+<body>
+    <div id="contenido-informatica">
+    <p id="texto-informatica">Algoritmo - frase utilizada por los programadores cuando no
+    quieren explicar lo que han hecho.</p>
+    <button id="ver-mas-boton">Ver más contenido</button>
+</div>
+<script>
+    var colores = [
+"#ff0000", // Rojo
+"#00ff00", // Verde
+"#0000ff", // Azul
+"#ff00ff", // Magenta
+"#00ffff", // Cyan
+"#ff8000", // Naranja
+"#8000ff", // Morado
+"#00ff80", // Verde claro
+"#ff0080", // Rosa
+"#80ff00", // Verde lima
+"#0080ff", // Azul claro
+"#ffbf00", // Amarillo oscuro
+"#bf00ff", // Violeta oscuro
+"#00ffbf", // Turquesa
+"#bf00ff", // Púrpura
+"#00bfff", // Azul claro
+"#ff00bf", // Magenta oscuro
+"#80ff80", // Verde claro pastel
+"#ff80ff", // Rosa pastel
+"#80ffff" // Cian claro
+];
+    var frasesFrikisInformatica = [
+    "Hay 10 tipos de personas: las que entienden binario y las que no.",
+    "Programar es como escribir un libro… excepto que si te equivocas en una coma, no funciona.",
+    "Un programador sin café es como un código sin bugs: no existe.",
+    "En caso de duda… reinicia.",
+    "Funciona en mi máquina."
+    ]; 
+    function cambiarContenido() {
+    var indiceAleatorio = Math.floor(Math.random() * frasesFrikisInformatica.length); 
+     var indiceColor = Math.floor(Math.random() * colores.length);
+    var texto = document.getElementById("texto-informatica");
+    var boton = document.getElementById("ver-mas-boton");
+    texto.textContent = frasesFrikisInformatica[indiceAleatorio];
+    texto.style.color = colores[indiceColor];
+    boton.style.backgroundColor = colores[indiceColor];
+    }
+    document.getElementById("ver-mas-boton").addEventListener("click", cambiarContenido);
+
+</script>
+</body>
+</html>

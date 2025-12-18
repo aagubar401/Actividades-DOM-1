@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+    body {
+font-family: Arial, sans-serif;
+background-color: #f8f8f8;
+margin: 0;
+padding: 0;
+display: flex;
+justify-content: center;
+align-items: center;
+height: 100vh;
+}
+#taskContainer {
+width: 400px;
+background-color: #fff;
+border-radius: 8px;
+box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+padding: 20px;
+}
+h1 {
+text-align: center;
+color: #FF5722;
+}
+.inputContainer {
+display: flex;
+align-items: center;
+margin-bottom: 10px;
+}
+input[type="text"] {
+flex: 1;
+padding: 10px;
+margin-right: 10px;
+border: 1px solid #ccc;
+border-radius: 5px;
+font-size: 16px;
+}
+.inputContainer button {
+padding: 10px;
+background-color: #FF5722;
+color: #fff;
+border: none;
+border-radius: 5px;
+cursor: pointer;
+font-size: 16px;
+transition: background-color 0.3s;
+}
+inputContainer button:hover {
+background-color: #E64A19;
+}
+ul {
+list-style-type: none;
+padding: 0;
+}
+li {
+padding: 10px;
+border-bottom: 1px solid #eee;
+display: flex;
+align-items: center;
+}
+li:last-child {
+border-bottom: none;
+}
+.completed {
+text-decoration: line-through;
+color: #999;
+}
+.completeBtn, .deleteBtn {
+background-color: transparent;
+border: none;
+font-size: 16px;
+cursor: pointer;
+}
+.completeBtn:hover, .deleteBtn:hover {
+color: #FF5722;
+}
+.material-icons {
+font-size: 24px;
+color: black;
+cursor: pointer;
+transition: color 0.3s;
+}
+.material-icons:hover {
+color: #FF5722;
+}
+.deleteBtn {
+order: 3;
+}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+<title>Lista de Compras</title>
+</head>
+<body>
+<div id="taskContainer">
+<h1>Lista de Compras</h1>
+<div class="inputContainer">
+<input type="text" id="newItemInput" placeholder="Inserta un nuevo ítem">
+<button id="addItemBtn">Agregar</button>
+</div>
+<ul id="itemsList">
+<!-- Aquí se agregarán los ítems -->
+</ul>
+</div>
+<script>
+var input = document.getElementById("newItemInput");
+var boton = document.getElementById("addItemBtn");
+var lista = document.getElementById("itemsList");
+
+function addItem() {
+    var texto = input.value.trim();
+
+    if (texto === "") {
+        return;
+    }
+
+    var li = document.createElement("li");
+    li.textContent = texto;
+
+    var completeBtn = document.createElement("button");
+    completeBtn.innerHTML = "✔";
+    completeBtn.classList.add("completeBtn");
+
+    completeBtn.addEventListener("click", function () {
+        li.classList.toggle("completed");
+    });
+
+    var deleteBtn = document.createElement("button");
+    deleteBtn.innerHTML = "🗑";
+    deleteBtn.classList.add("deleteBtn");
+
+    deleteBtn.addEventListener("click", function () {
+        li.remove();
+    });
+
+    li.appendChild(completeBtn);
+    li.appendChild(deleteBtn);
+
+    lista.appendChild(li);
+    input.value = "";
+}
+
+boton.addEventListener("click", addItem);
+</script>
+</body>
+</html>
